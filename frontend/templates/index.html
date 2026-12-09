@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetes Risk Predictor</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="rail">
+      <div class="brand"><span class="brand-mark">DRP</span><span class="brand-code">/ 01</span></div>
+      <p class="eyebrow">Machine Learning Mini-Project</p>
+      <h1>Estimate a progression score.</h1>
+      <p class="intro">A transparent Ridge regression demo trained on the scikit-learn diabetes dataset.</p>
+      <div class="model-card"><span class="dot"></span><div><strong>Model online</strong><small>Standardized Ridge regression</small></div></div>
+      <p class="disclaimer">Educational estimate only. This tool is not a diagnosis, medical advice, or a substitute for professional care.</p>
+    </section>
+    <section class="workspace">
+      <div class="topline"><div><p class="eyebrow">Prediction workspace</p><h2>Patient feature profile</h2></div><a href="/api/health" class="health-link">API health ↗</a></div>
+      <form id="predict-form">
+        <div class="field-grid">
+          {% for feature in features %}<label class="field"><span>{{ feature }}</span><input name="{{ feature }}" type="number" step="any" value="0" required aria-label="{{ feature }}"><small>standardized feature</small></label>{% endfor %}
+        </div>
+        <div class="actions"><button type="submit" id="submit-btn"><span>Run prediction</span><span class="arrow">→</span></button><button type="button" class="ghost" id="reset-btn">Reset inputs</button></div>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section id="result" class="result" hidden><div><p class="eyebrow">Estimated output</p><h3 id="score">—</h3><p>predicted disease-progression score</p></div><div class="result-meta"><span class="result-dot"></span><span>Returned by API</span></div></section>
+      <div class="evidence"><div><span class="evidence-value">442</span><span>observations</span></div><div><span class="evidence-value">10</span><span>input features</span></div><div><span class="evidence-value">R²</span><span>evaluation included</span></div></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
